@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nassie's Modesty Touch – Where Modesty Meets Elegance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --plum:    #3B0764;
+    --violet:  #6D28D9;
+    --orchid:  #C026D3;
+    --blush:   #F472B6;
+    --gold:    #D4AF37;
+    --cream:   #FDF6FF;
+    --charcoal:#1A0A2E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 2.5rem;
+    background: rgba(59,7,100,0.92);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--gold);
+    letter-spacing: .04em;
+  }
+  .nav-logo span { color: var(--blush); font-style: italic; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none; color: rgba(255,255,255,0.85);
+    font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--plum) 0%, #5B21B6 50%, var(--orchid) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(212,175,55,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(244,114,182,0.15) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem; position: relative;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 300; line-height: 1.08;
+    color: #fff; position: relative;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    margin-top: 1.2rem; font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.75); max-width: 480px;
+    letter-spacing: .03em; position: relative;
+  }
+  .hero-btns {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    justify-content: center; position: relative;
+  }
+  .btn-primary {
+    padding: .85rem 2.2rem; border: none; cursor: pointer;
+    background: var(--gold); color: var(--plum);
+    font-family: 'Jost', sans-serif; font-size: .85rem;
+    font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-outline {
+    padding: .85rem 2.2rem; border: 1px solid rgba(255,255,255,0.5);
+    background: transparent; color: #fff; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: .85rem;
+    font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* gold divider */
+  .divider {
+    width: 60px; height: 2px; background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 6rem 2rem;
+    max-width: 860px; margin: 0 auto; text-align: center;
+  }
+  .section-eyebrow {
+    font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--orchid); margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 300; color: var(--plum); margin-bottom: 1rem;
+  }
+  .section-title em { color: var(--orchid); font-style: italic; }
+  #about p {
+    font-size: 1.05rem; line-height: 1.8; color: #4B3060;
+    max-width: 640px; margin: 0 auto;
+  }
+  .stats {
+    display: flex; justify-content: center; gap: 3rem;
+    flex-wrap: wrap; margin-top: 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 600; color: var(--plum);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--orchid); margin-top: .3rem;
+  }
+
+  /* ── PRODUCTS ── */
+  #products {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, var(--cream) 0%, #F3E8FF 100%);
+  }
+  #products .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.8rem; max-width: 1100px; margin: 0 auto;
+  }
+  .product-card {
+    background: #fff; border-radius: 6px;
+    overflow: hidden; border: 1px solid rgba(109,40,217,0.1);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(59,7,100,0.14);
+  }
+  .card-img {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block;
+  }
+  .card-img-placeholder {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+  }
+  .card-body { padding: 1.3rem; }
+  .card-tag {
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--orchid); margin-bottom: .4rem;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--plum);
+    margin-bottom: .4rem;
+  }
+  .card-desc { font-size: .88rem; color: #6B5080; line-height: 1.6; }
+  .card-price {
+    margin-top: .8rem; font-size: 1rem; font-weight: 500;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── PRICE LIST ── */
+  #pricing {
+    padding: 6rem 2rem;
+    background: var(--plum);
+  }
+  #pricing .section-header { text-align: center; margin-bottom: 3rem; }
+  #pricing .section-eyebrow { color: var(--gold); }
+  #pricing .section-title { color: #fff; }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 6px; padding: 2rem;
+  }
+  .price-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600; color: var(--gold);
+    margin-bottom: 1rem; padding-bottom: .6rem;
+    border-bottom: 1px solid rgba(212,175,55,0.25);
+  }
+  .price-item {
+    display: flex; justify-content: space-between;
+    font-size: .88rem; color: rgba(255,255,255,0.8);
+    padding: .38rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .price-item:last-child { border-bottom: none; }
+  .price-item .amount { color: var(--blush); font-weight: 500; }
+
+  /* ── GALLERY STRIP ── */
+  #gallery {
+    padding: 5rem 2rem;
+    background: #F3E8FF;
+  }
+  #gallery .section-header { text-align: center; margin-bottom: 3rem; }
+  .gallery-strip {
+    display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem;
+    max-width: 1100px; margin: 0 auto;
+    scrollbar-width: thin; scrollbar-color: var(--violet) transparent;
+  }
+  .gallery-item {
+    flex: 0 0 200px; height: 200px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+    border: 1px solid rgba(109,40,217,0.15);
+    overflow: hidden;
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, var(--plum), #4C1D95);
+    text-align: center;
+  }
+  #contact .section-eyebrow { color: var(--gold); }
+  #contact .section-title { color: #fff; }
+  .contact-tagline {
+    color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 2.5rem;
+    max-width: 480px; margin-left: auto; margin-right: auto;
+  }
+  .contact-methods {
+    display: flex; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .contact-pill {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .8rem 1.6rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 100px; color: #fff;
+    font-size: .9rem; text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+  .contact-pill:hover {
+    background: rgba(212,175,55,0.15);
+    border-color: var(--gold);
+  }
+  .contact-pill .icon { font-size: 1.1rem; }
+  .whatsapp-big {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: #25D366; color: #fff;
+    border-radius: 4px; font-size: 1rem;
+    font-weight: 500; letter-spacing: .08em;
+    text-decoration: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .whatsapp-big:hover { opacity: .88; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    text-align: center; padding: 2rem;
+    font-size: .8rem; color: rgba(255,255,255,0.4);
+    letter-spacing: .05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* mobile nav toggle */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: #fff; display: block; }
+
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+    .stats { gap: 1.5rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nassie's <span>Modesty Touch</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">✦ Sierra Leone's Finest Gift Studio ✦</p>
+  <h1 class="hero-title">Where Modesty<br>Meets <em>Elegance</em></h1>
+  <p class="hero-subtitle">Handcrafted gift boxes, personalised prayer sets & modest beauty — wrapped with love for every occasion.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-primary">Explore Gifts</a>
+    <a href="#contact" class="btn-outline">Order via WhatsApp</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow">Our Story</p>
+  <div class="divider"></div>
+  <h2 class="section-title">More than a gift —<br>it's a <em>feeling</em></h2>
+  <p>Nassie's Modesty Touch is a Sierra Leone-based gift brand dedicated to celebrating the women and men in your life with curated, meaningful packages. Every box is assembled with care, from personalised prayer mats to elegant hijab hampers, so your loved one feels truly seen.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Gift Collections</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Made with Love</div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <p class="section-eyebrow">Our Collections</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Something for <em>everyone</em></h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🎀</div>
+      <div class="card-body">
+        <p class="card-tag">For Her</p>
+        <h3 class="card-title">Female Deen Package</h3>
+        <p class="card-desc">Scarves, accessories & Islamic essentials beautifully boxed. Perfect for any Muslim woman.</p>
+        <p class="card-price">From Le 500</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🧕</div>
+      <div class="card-body">
+        <p class="card-tag">Hijab Hamper</p>
+        <h3 class="card-title">Scarf Gift Package</h3>
+        <p class="card-desc">Curated hijab sets with jewellery, scrunchies, nail art & more — elegantly wrapped.</p>
+        <p class="card-price">From Le 600</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🕌</div>
+      <div class="card-body">
+        <p class="card-tag">For Him</p>
+        <h3 class="card-title">Noble Man's Deen Box</h3>
+        <p class="card-desc">Prayer mat, Quran, tasbeeh, kaftan, perfume & kufi — the complete spiritual gift.</p>
+        <p class="card-price">Le 1,500</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🎈</div>
+      <div class="card-body">
+        <p class="card-tag">Special Occasion</p>
+        <h3 class="card-title">Hot Air Balloon Set</h3>
+        <p class="card-desc">Stunning balloon arrangement with scarves & treats — the gift that makes them gasp.</p>
+        <p class="card-price">From Le 800</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🙏</div>
+      <div class="card-body">
+        <p class="card-tag">Personalised</p>
+        <h3 class="card-title">Custom Prayer Mats</h3>
+        <p class="card-desc">Beautiful embroidered prayer mats with your loved one's name. Truly one of a kind.</p>
+        <p class="card-price">Ask for price</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-img-placeholder">🫙</div>
+      <div class="card-body">
+        <p class="card-tag">Personalised</p>
+        <h3 class="card-title">Custom Bottles & Mugs</h3>
+        <p class="card-desc">Name-engraved water bottles and mugs — great gifts for doctors, nurses, and friends.</p>
+        <p class="card-price">Ask for price</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <p class="section-eyebrow">Transparent Pricing</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Our <em>Price List</em></h2>
+  </div>
+  <div class="price-grid">
+
+    <div class="price-card">
+      <div class="price-card-title">🎀 Female Deen — Scarf Bouquet</div>
+      <div class="price-item"><span>3 Scarves + accessories</span><span class="amount">Le 500</span></div>
+      <div class="price-item"><span>6 Scarves + accessories</span><span class="amount">Le 800</span></div>
+      <div class="price-item"><span>10 Scarves + accessories</span><span class="amount">Le 1,250</span></div>
+      <div class="price-item"><span>12 Scarves + accessories</span><span class="amount">Le 1,800</span></div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-card-title">🧕 Scarf Gift Package (Hijab Hamper)</div>
+      <div class="price-item"><span>4 Scarves + accessories</span><span class="amount">Le 600</span></div>
+      <div class="price-item"><span>6 Scarves + accessories</span><span class="amount">Le 950</span></div>
+      <div class="price-item"><span>10 Scarves + accessories</span><span class="amount">Le 1,400</span></div>
+      <div class="price-item"><span>12 Scarves + accessories</span><span class="amount">Le 2,000</span></div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-card-title">🎈 Hot Air Balloon — Scarf & Treats</div>
+      <div class="price-item"><span>4 Scarves + treats</span><span class="amount">Le 800</span></div>
+      <div class="price-item"><span>6 Scarves + treats</span><span class="amount">Le 1,200</span></div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-card-title">🕌 Noble Man's Deen Box</div>
+      <div class="price-item"><span>Prayer Mat</span><span>✓</span></div>
+      <div class="price-item"><span>Holy Quran</span><span>✓</span></div>
+      <div class="price-item"><span>Prayer Gown (Kaftan)</span><span>✓</span></div>
+      <div class="price-item"><span>Tasbeeh (Dhikr Beads)</span><span>✓</span></div>
+      <div class="price-item"><span>Perfume + Prayer Cap</span><span>✓</span></div>
+      <div class="price-item"><span style="font-weight:500">Complete Package</span><span class="amount">Le 1,500</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <p class="section-eyebrow">Our Work</p>
+    <div class="divider"></div>
+    <h2 class="section-title">Every box tells a <em>story</em></h2>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-item">🎁</div>
+    <div class="gallery-item">💜</div>
+    <div class="gallery-item">🕌</div>
+    <div class="gallery-item">🧕</div>
+    <div class="gallery-item">✨</div>
+    <div class="gallery-item">🎀</div>
+    <div class="gallery-item">🌸</div>
+    <div class="gallery-item">💛</div>
+  </div>
+  <p style="text-align:center; margin-top:1.5rem; color:#6B5080; font-size:.9rem;">
+    📸 Follow us on Facebook: <strong>Nassie's modesty Touch</strong>
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-eyebrow">Get in Touch</p>
+  <div class="divider"></div>
+  <h2 class="section-title">Ready to place your <em>order?</em></h2>
+  <p class="contact-tagline">Reach out via WhatsApp or call us. We deliver with love across Sierra Leone.</p>
+  <div class="contact-methods">
+    <a href="https://wa.me/23272677468" class="contact-pill" target="_blank">
+      <span class="icon">💬</span> WhatsApp Chat
+    </a>
+    <a href="tel:+23272677468" class="contact-pill">
+      <span class="icon">📞</span> +232 72 677 468
+    </a>
+    <a href="https://facebook.com" class="contact-pill" target="_blank">
+      <span class="icon">📘</span> Facebook Page
+    </a>
+  </div>
+  <a href="https://wa.me/23272677468?text=Hello%20Nassie's%20Modesty%20Touch!%20I%20would%20like%20to%20place%20an%20order." class="whatsapp-big" target="_blank">
+    💬 Order on WhatsApp Now
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Nassie's Modesty Touch</span> · Where Modesty Meets Elegance · Sierra Leone</p>
+</footer>
+
+</body>
+</html>
